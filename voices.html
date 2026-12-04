@@ -41,7 +41,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background-size:cover;
 .poem.playing .w.now{color:var(--ink);background:var(--green)}
 .longlink{display:inline-block;font-size:15px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:10px 16px;background:rgba(255,255,255,.6)}
 .longlink:hover{background:var(--green);border-color:var(--green)}
-.longlink::after{content:' \2197'}
+.longlink::after{content:'';display:inline-block;width:.62em;height:.62em;margin-left:.45em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 L8 2 M3.5 2 H8 V6.5' fill='none' stroke='black' stroke-width='1.1'/%3E%3C/svg%3E") center/contain no-repeat}
 .note{font-size:13px;color:var(--soft);margin-top:16px;line-height:1.5}
 .player{border:1px solid var(--line);padding:16px 18px;display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.6);margin-top:24px}
 .play-btn{width:40px;height:40px;min-width:40px;background:var(--green);border:none;border-radius:0;cursor:pointer;display:flex;align-items:center;justify-content:center}

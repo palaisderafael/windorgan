@@ -168,6 +168,9 @@ const photoExists = n => fetch('voices-' + n + '.jpg', { method: 'HEAD' }).then(
              voice: { original: 'friend1-voice.mp3', organ: 'friend1-voice-organ.mp3' }
    text      the exact text you gave text_organ.py. Leave out base and text for a voice message with no typed text. */
 const ENTRIES = [
+  { who: 'Christopher Knowles', title: 'Earth Angel',
+    voice: { original: 'earth-angel.mp3', organ: 'earth-angel-organ.mp3' } },
+
   { who: 'Diego Villalobos', title: 'Option 1',
     link: { href: 'diego.html', label: 'Read and listen', note: 'A long piece, about 5\u00bd minutes. Opens in its own page.' } },
 

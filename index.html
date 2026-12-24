@@ -298,10 +298,9 @@
           </div>
         </button>
         <div class="info">
-          <span class="location">99 Bowery, New York</span>
-          <span class="time" id="clock"></span>
-          <span class="weather" id="weather"></span>
-          <span class="status" id="status">press play to listen</span>
+          <span class="location">Hoffman Donahue Gallery, 99 Bowery, New York</span>
+          <span class="time">November 12 – December 23, 2026</span>
+          <span class="status" id="status">press play to listen to the archives</span>
           <div class="bar" id="bar" hidden aria-label="Seek"><div class="bar-fill" id="fill"></div></div>
           <span class="elapsed" id="elapsed" hidden>0:00 / 0:00</span>
         </div>
@@ -331,6 +330,8 @@
         <img src="uk-button-copy.png" alt="listen to London">
         <span class="corner-label">Wind Organ London</span>
       </a>
+
+ <div class="more">Side A &nbsp;·&nbsp; Side B &nbsp;·&nbsp; 33⅓</div>
 
  <div class="more"><a href="voices.html">Voices</a> &nbsp;·&nbsp; <a href="drawings.html">Drawings</a> &nbsp;·&nbsp; <a href="guestbook.html">Guestbook</a> &nbsp;·&nbsp; <a href="nyc-documentation/">Hoffman Donahue</a></div>
     </div>
@@ -366,47 +367,12 @@
     const triangle = document.getElementById('triangle');
     const pause = document.getElementById('pause');
     const status = document.getElementById('status');
-    const clock = document.getElementById('clock');
     const bar = document.getElementById('bar');
     const fill = document.getElementById('fill');
     const elapsed = document.getElementById('elapsed');
     const daysEl = document.getElementById('days');
 
-    function updateClock() {
-      const now = new Date();
-      const time = now.toLocaleTimeString('en-US', {
-        timeZone: 'America/New_York',
-        hour: '2-digit', minute: '2-digit', hour12: false,
-        timeZoneName: 'short'
-      });
-      clock.textContent = time;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    /* weather at 99 Bowery: free Open-Meteo service, no key. Shows nothing if it can't be reached. */
-    const WMO = {0:'clear',1:'mostly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'fog',
-      51:'light drizzle',53:'drizzle',55:'heavy drizzle',56:'freezing drizzle',57:'freezing drizzle',
-      61:'light rain',63:'rain',65:'heavy rain',66:'freezing rain',67:'freezing rain',
-      71:'light snow',73:'snow',75:'heavy snow',77:'snow grains',80:'light showers',81:'showers',82:'heavy showers',
-      85:'snow showers',86:'snow showers',95:'thunderstorm',96:'thunderstorm',99:'thunderstorm'};
-    const COMPASS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-    const weatherEl = document.getElementById('weather');
-    function updateWeather() {
-      const url = 'https://api.open-meteo.com/v1/forecast?latitude=40.719&longitude=-73.996'
-        + '&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code'
-        + '&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York';
-      fetch(url).then(r => r.json()).then(d => {
-        const c = d.current;
-        const dir = COMPASS[Math.round(c.wind_direction_10m / 22.5) % 16];
-        const sky = WMO[c.weather_code] || '';
-        weatherEl.textContent = Math.round(c.temperature_2m) + '°F · wind ' + Math.round(c.wind_speed_10m) + ' mph ' + dir + (sky ? ' · ' + sky : '');
-      }).catch(() => { weatherEl.textContent = ''; });
-    }
-    updateWeather();
-    setInterval(updateWeather, 10 * 60 * 1000);
-
-    // ---- Player: the live stream, or one of the past days ----
+    // ---- Player: the radio stream, or one of the past days ----
     let mode = 'idle';      // 'idle', 'live' or 'archive'
     let days = [];          // one entry per day, from sessions.json
     let current = -1;       // index into days while mode is 'archive'
@@ -446,7 +412,7 @@
       showArchiveControls(false);
       status.textContent = 'connecting…';
       markActive();
-      audio.play().catch(() => { status.textContent = 'press play to listen'; });
+      audio.play().catch(() => { status.textContent = 'press play to listen to the archives'; });
     }
 
     function playDay(i) {
@@ -469,10 +435,10 @@
     audio.addEventListener('play', updateButton);
     audio.addEventListener('pause', () => {
       updateButton();
-      if (!audio.ended && mode !== 'idle') status.textContent = mode === 'archive' ? 'paused' : 'press play to listen';
+      if (!audio.ended && mode !== 'idle') status.textContent = mode === 'archive' ? 'paused' : 'press play to listen to the archives';
     });
     audio.addEventListener('playing', () => {
-      status.textContent = mode === 'archive' && current >= 0 ? dayLabel(days[current].date) : 'live — wind organ';
+      status.textContent = mode === 'archive' && current >= 0 ? dayLabel(days[current].date) : 'wind organ archives';
     });
     audio.addEventListener('waiting', () => { if (mode !== 'idle') status.textContent = 'loading…'; });
     audio.addEventListener('error', () => {
@@ -492,7 +458,7 @@
         if (current + 1 < days.length) playDay(current + 1);
         else status.textContent = 'end of the days';
       } else {
-        status.textContent = 'press play to listen';
+        status.textContent = 'press play to listen to the archives';
       }
     });
     bar.addEventListener('click', (e) => {
@@ -520,7 +486,7 @@
       rows = [];
       if (!days.length) { daysEl.hidden = true; return; }
 
-      liveRow = makeRow('Live now', 'as it happens', goLive);
+      liveRow = makeRow('Archive radio', 'plays on its own', goLive);
       daysEl.appendChild(liveRow);
 
       const caption = document.createElement('div');
